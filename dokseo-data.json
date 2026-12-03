@@ -1,7 +1,7 @@
 {
   "app": "dokseo",
   "version": 1,
-  "updated": "2026-11-25T08:47:15.070Z",
+  "updated": "2026-12-03T13:55:02.224Z",
   "goals": {
     "2026": 12
   },
@@ -123,7 +123,7 @@
       "pubDate": "2026-06-25",
       "link": "https://search.daum.net/search?w=bookpage&bookId=7245352&q=%EC%82%B4",
       "genre": "문학",
-      "status": "reading",
+      "status": "wishlist",
       "readPages": 0,
       "pages": 475,
       "date": "2026-11-14",
