@@ -3311,10 +3311,10 @@ button { cursor: pointer; }
       var x = inspicCmToPx(s.x), y = inspicCmToPx(s.y), w = inspicCmToPx(s.w), h = inspicCmToPx(s.h);
       var rect = inspicDrawCover(ctx, img, x, y, w, h);
       if (rect && inspic.border) {
-        // lineWidth 3을 표지 바깥으로 절반 이상 내보내 표지 그림을 가리지 않게 한다
+        // 테두리는 표지 경계에 정확히 올리고(중심 기준), 바깥으로는 선폭의 절반만 나가게 둔다
         ctx.strokeStyle = '#646464';
         ctx.lineWidth = 3;
-        ctx.strokeRect(rect.x - 2, rect.y - 2, rect.w + 4, rect.h + 4);
+        ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
       }
     });
     return cv;
