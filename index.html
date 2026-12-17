@@ -1606,6 +1606,10 @@ button { cursor: pointer; }
 .bl-badge.wish { color: #8B6B4A; background: rgba(139, 107, 74, 0.10); border-color: rgba(139, 107, 74, 0.24); }
 .bl-wish { flex: none; height: 28px; padding: 0 11px; border: 1px solid var(--card-line); border-radius: 999px; background: #FBF6EF; color: var(--accent); font-size: 11.5px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
 .bl-wish:hover { border-color: var(--accent); background: rgba(200, 90, 50, 0.08); }
+.bl-check { flex: none; height: 28px; padding: 0 10px; border: 1px solid #D9CDBE; border-radius: 999px; background: #FBF6EF; color: #8B7A68; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.bl-check:hover { border-color: #4A7C59; color: #4A7C59; }
+.bl-check.on { background: #4A7C59; border-color: #4A7C59; color: #FBF6EF; }
+.bl-row.done .bl-n { color: #4A7C59; }
 .bl-x { display: none; flex: none; width: 26px; height: 26px; padding: 0; border: 1px solid #E8CFC7; border-radius: 50%; background: #FBF1EC; color: #C0532F; font-size: 11px; font-weight: 700; cursor: pointer; }
 .bl-detail.editing .bl-x { display: grid; place-items: center; }
 .bl-empty { padding: 24px 4px; text-align: center; font-size: 12.5px; color: var(--muted); }
@@ -3678,7 +3682,7 @@ button { cursor: pointer; }
       builtin: !!l.builtin,
       updated: (typeof l.updated === 'string') ? l.updated : '',
       items: items.filter(function (it) { return it && it.title; }).slice(0, 300).map(function (it) {
-        return { title: String(it.title).slice(0, 120), author: String(it.author || '').slice(0, 60) };
+        return { title: String(it.title).slice(0, 120), author: String(it.author || '').slice(0, 60), checked: !!it.checked };
       })
     };
   }
@@ -3759,15 +3763,19 @@ button { cursor: pointer; }
     if (b.status === 'reading') return { cls: 'read', label: '읽는 중' };
     return { cls: 'wish', label: '읽을 예정' };
   }
+  function blItemDone(it, b) {
+    // 내 책에서 완독으로 잇혔거나, 이 리스트에서 직접 체크한 항목 — 둘 다여도 한 번만 센다
+    return !!((b && b.status === 'finished') || (it && it.checked));
+  }
   function blStats(l) {
     var s = { total: 0, fin: 0, read: 0, wish: 0, none: 0 };
     if (!l) return s;
     s.total = l.items.length;
     l.items.forEach(function (it) {
       var b = blFindBook(it);
+      if (blItemDone(it, b)) { s.fin++; return; }
       if (!b) { s.none++; return; }
-      if (b.status === 'finished') s.fin++;
-      else if (b.status === 'reading') s.read++;
+      if (b.status === 'reading') s.read++;
       else s.wish++;
     });
     return s;
@@ -3800,7 +3808,7 @@ button { cursor: pointer; }
         '</button>';
     }).join('');
     openSheet('<div class="bl-head"><div class="bl-titlebox"><h2>북리스트</h2><div class="bl-sub">추천 목록과 내 책을 견줘 봐요</div></div></div>' +
-      '<p class="bl-lead">리스트를 열면 1번부터 차례로 내 책과 맞춰 완독·읽는 중을 표시해요. 아직 없는 책은 [+ 위시] 한 번으로 읽을 예정에 담깁니다.</p>' +
+      '<p class="bl-lead">리스트를 열면 1번부터 차례로 내 책과 맞춰 완독·읽는 중을 표시해요. 아직 없는 책은 [+ 위시] 한 번으로 읽을 예정에 담기고, 예전에 읽은 책은 [완독]을 눌러 이 리스트에서만 완독으로 표시할 수 있어요.</p>' +
       '<div class="bl-cards">' + cards + '</div>' +
       '<div id="blNewBox"></div>' +
       '<div class="actions"><button type="button" class="btn" id="blNewBtn">+ 새 리스트</button><button type="button" class="btn primary" id="blClose">닫기</button></div>');
@@ -3843,10 +3851,18 @@ button { cursor: pointer; }
   function blRowHtml(it, i) {
     var b = blFindBook(it);
     var st = blStatusOf(b);
-    var right = st
-      ? '<span class="bl-badge ' + st.cls + '">' + st.label + '</span>'
-      : '<button type="button" class="bl-wish" data-bl-wish="' + i + '">+ 위시</button>';
-    return '<div class="bl-row' + (b ? ' matched' : '') + '"' + (b ? ' data-bl-book="' + esc(b.id) + '"' : '') + '>' +
+    var auto = !!(b && b.status === 'finished');
+    var checked = !!it.checked;
+    var done = auto || checked;
+    var right = '';
+    if (auto) {
+      right = '<span class="bl-badge fin">완독</span>';
+    } else {
+      if (st) right += '<span class="bl-badge ' + st.cls + '">' + st.label + '</span>';
+      else right += '<button type="button" class="bl-wish" data-bl-wish="' + i + '">+ 위시</button>';
+      right += '<button type="button" class="bl-check' + (checked ? ' on' : '') + '" data-bl-check="' + i + '" aria-pressed="' + (checked ? 'true' : 'false') + '" aria-label="' + esc(it.title) + ' 완독 체크" title="북리스트에서만 완독으로 표시합니다">' + (checked ? '✓ 완독' : '완독') + '</button>';
+    }
+    return '<div class="bl-row' + (b ? ' matched' : '') + (done ? ' done' : '') + '"' + (b ? ' data-bl-book="' + esc(b.id) + '"' : '') + '>' +
       '<span class="bl-n">' + pad(i + 1) + '</span>' +
       '<span class="bl-t"><b>' + esc(it.title) + '</b>' + (it.author ? '<em>' + esc(it.author) + '</em>' : '') + '</span>' +
       right +
@@ -3934,6 +3950,20 @@ button { cursor: pointer; }
     };
     var ti2 = document.getElementById('bl-i-title');
     if (ti2) ti2.focus();
+  }
+
+  /* [완독 체크]: 이 리스트 안에서만 완독으로 표시한다 — state.books(책장·목록·통계)에는 넣지 않는다 */
+  function blToggleCheck(i) {
+    var l = blListById(blCurrent);
+    if (!l || !l.items[i]) return;
+    var it = l.items[i];
+    var b = blFindBook(it);
+    if (b && b.status === 'finished') return;
+    it.checked = !it.checked;
+    l.updated = new Date().toISOString();
+    saveBooklists();
+    blPaintList();
+    toast(it.checked ? ('《' + it.title + '》 완독으로 체크했어요.') : ('《' + it.title + '》 완독 체크를 풀었어요.'));
   }
 
   function blDeleteItem(i) {
@@ -4053,6 +4083,8 @@ button { cursor: pointer; }
   }
 
   function blSheetClick(e) {
+    var chk = e.target.closest('[data-bl-check]');
+    if (chk) { e.preventDefault(); e.stopPropagation(); blToggleCheck(parseInt(chk.getAttribute('data-bl-check'), 10)); return; }
     var card = e.target.closest('[data-bl-list]');
     if (card) { blShowList(card.getAttribute('data-bl-list')); return; }
     var wish = e.target.closest('[data-bl-wish]');
