@@ -1545,6 +1545,73 @@ button { cursor: pointer; }
 .inspic-status { min-height: 16px; margin-bottom: 2px; font-size: 11.5px; color: var(--muted); text-align: center; }
 .inspic-hint { margin: 0 0 4px; font-size: 11px; color: var(--muted); opacity: 0.9; text-align: center; }
 .inspic-lead b { color: var(--accent); font-weight: 700; }
+
+/* ---------- 북리스트 (추천 목록 · 2026-12-18) ---------- */
+.booklist-bar {
+  display: flex; align-items: center; gap: 9px; width: 100%; height: 42px;
+  margin: 0 0 12px; padding: 0 12px 0 11px;
+  background: #FBF6EF; border: 1px solid #E2D4C5; border-radius: 12px;
+  color: var(--fg); font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+  box-shadow: 0 1px 2px rgba(60, 35, 20, 0.04);
+  cursor: pointer; text-align: left;
+  transition: border-color .15s ease, background .15s ease;
+}
+.booklist-bar:hover { border-color: var(--accent); background: var(--surface); }
+.booklist-bar:active { transform: scale(0.995); }
+.booklist-bar .bl-ico { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(200, 90, 50, 0.10); color: var(--accent); }
+.booklist-bar .bl-label { flex: none; }
+.booklist-bar .bl-prog { flex: 1; text-align: right; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.booklist-bar .bl-chev { flex: none; display: grid; place-items: center; color: #A08B7D; }
+
+.bl-lead { margin: -4px 0 16px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.bl-cards { display: flex; flex-direction: column; gap: 10px; }
+.bl-card { display: block; width: 100%; text-align: left; padding: 14px 16px 13px; background: #FBF6EF; border: 1.5px solid var(--card-line); border-radius: 14px; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.bl-card:hover { border-color: var(--accent); box-shadow: 0 6px 16px -10px rgba(60, 35, 20, 0.55); }
+.bl-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.bl-card-top b { font-size: 14.5px; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; line-height: 1.35; }
+.bl-card-n { flex: none; font-size: 11.5px; font-weight: 700; color: var(--accent); }
+.bl-note { margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+.bl-card-meta { margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+.bl-bar { position: relative; height: 5px; margin-top: 9px; border-radius: 999px; background: #E8DCCD; overflow: hidden; }
+.bl-bar i { position: absolute; top: 0; bottom: 0; left: 0; display: block; background: var(--accent); border-radius: 999px; }
+
+.bl-head { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 12px; }
+.bl-detail .bl-head { position: sticky; top: -22px; z-index: 3; margin: -4px 0 12px; padding: 8px 0 9px; background: var(--sheet); }
+.bl-back { flex: none; width: 32px; height: 32px; padding: 0 0 3px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 22px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+.bl-back:hover { background: var(--surface-2); color: var(--fg); }
+.bl-titlebox { flex: 1; min-width: 0; }
+.bl-head h2 { margin: 0; font-size: 18px; line-height: 1.32; letter-spacing: -0.02em; }
+.bl-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+.bl-edit { flex: none; height: 28px; padding: 0 12px; margin-top: 3px; border: 1px solid var(--card-line); border-radius: 999px; background: #FBF6EF; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.bl-edit.on { background: var(--fg); border-color: var(--fg); color: var(--accent-ink); }
+
+.bl-sum { margin-bottom: 8px; padding: 13px 15px 12px; border: 1.5px solid var(--card-line); border-radius: 14px; background: var(--surface-2); }
+.bl-sum-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.bl-sum-top b { font-size: 14px; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; }
+.bl-sum-top span { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+.bl-sum .bl-bar { margin-top: 9px; background: #E2D2BE; }
+.bl-legend { margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+.bl-items { display: flex; flex-direction: column; padding: 0; margin: 0 0 2px; }
+.bl-row { display: flex; align-items: center; gap: 9px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.bl-row.matched { cursor: pointer; }
+.bl-row.matched:hover { background: rgba(200, 90, 50, 0.045); }
+.bl-n { flex: none; width: 21px; font-size: 11px; font-weight: 700; color: #A08B7D; font-variant-numeric: tabular-nums; }
+.bl-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bl-t b { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--fg); letter-spacing: -0.01em; word-break: keep-all; }
+.bl-t em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+.bl-badge { flex: none; padding: 3px 9px; border: 1px solid transparent; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.bl-badge.fin { color: #4A7C59; background: rgba(74, 124, 89, 0.10); border-color: rgba(74, 124, 89, 0.26); }
+.bl-badge.read { color: var(--accent); background: rgba(200, 90, 50, 0.10); border-color: rgba(200, 90, 50, 0.28); }
+.bl-badge.wish { color: #8B6B4A; background: rgba(139, 107, 74, 0.10); border-color: rgba(139, 107, 74, 0.24); }
+.bl-wish { flex: none; height: 28px; padding: 0 11px; border: 1px solid var(--card-line); border-radius: 999px; background: #FBF6EF; color: var(--accent); font-size: 11.5px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.bl-wish:hover { border-color: var(--accent); background: rgba(200, 90, 50, 0.08); }
+.bl-x { display: none; flex: none; width: 26px; height: 26px; padding: 0; border: 1px solid #E8CFC7; border-radius: 50%; background: #FBF1EC; color: #C0532F; font-size: 11px; font-weight: 700; cursor: pointer; }
+.bl-detail.editing .bl-x { display: grid; place-items: center; }
+.bl-empty { padding: 24px 4px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.bl-addform { margin-top: 12px; padding: 13px 14px 3px; border: 1.5px dashed var(--card-line); border-radius: 14px; background: #FBF6EF; }
+.bl-addform .two { gap: 10px; }
+.bl-addform .field { margin-bottom: 10px; }
 </style>
 </head>
 <body>
@@ -1581,6 +1648,18 @@ button { cursor: pointer; }
   </div>
 
 
+
+
+  <button type="button" class="booklist-bar" id="booklistBtn" aria-haspopup="dialog" aria-label="북리스트 열기">
+    <span class="bl-ico">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.2h7M8.5 12h7M8.5 15.8h4"/></svg>
+    </span>
+    <span class="bl-label">북리스트</span>
+    <span class="bl-prog" id="blProg"></span>
+    <span class="bl-chev">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </span>
+  </button>
 
   <div class="notice" id="notice" hidden><b>아직 꽂힌 책이 없어요.</b> 위쪽 [+ 책 추가]로 첫 책을 등록해 보세요.</div>
   <main id="view"></main>
@@ -1731,6 +1810,71 @@ button { cursor: pointer; }
   try { var t = localStorage.getItem(LS_TAB); if (t === 'shelf' || t === 'cal' || t === 'list' || t === 'stats') state.tab = t; } catch (e) {}
   try { var raw = localStorage.getItem(LS_BOOKS); if (raw) books = (JSON.parse(raw) || []).map(function (b) { if (b && typeof b === 'object') b.genre = normGenre(b.genre); return b; }); } catch (e) { books = []; }
   // 예시 책은 어떤 경우에도 남지 않는다. 예전에 예시 책이 섞여 저장돼 있으면 여는 즉시 걸러 다시 저장한다.
+  /* ---------- 북리스트 상태 (내 책과 분리해 보관) ---------- */
+  var LS_BOOKLISTS = 'dokseo.booklists.v1';
+  var BOOKLIST_SEED = [
+    {
+      id: 'ebs-korean-50',
+      name: 'EBS 선정 21세기 최고의 한국소설 50',
+      note: '',
+      builtin: true,
+      updated: '',
+      items: [
+        { title: '소년이 온다', author: '한강' },
+        { title: '달려라 아비', author: '김애란' },
+        { title: '백의 그림자', author: '황정은' },
+        { title: '고래', author: '천명관' },
+        { title: '안녕 주정뱅이', author: '권여선' },
+        { title: '채식주의자', author: '한강' },
+        { title: '비행운', author: '김애란' },
+        { title: '디디의 우산', author: '황정은' },
+        { title: '카스테라', author: '박민규' },
+        { title: '쇼코의 미소', author: '최은영' },
+        { title: '대도시의 사랑법', author: '박상영' },
+        { title: '82년생 김지영', author: '조남주' },
+        { title: '아무도 아닌', author: '황정은' },
+        { title: '나는 유령작가입니다', author: '김연수' },
+        { title: '눈으로 만든 사람', author: '최은미' },
+        { title: '파씨의 입문', author: '황정은' },
+        { title: '우리가 빛의 속도로 갈 수 없다면', author: '김초엽' },
+        { title: '바깥은 여름', author: '김애란' },
+        { title: '침이 고인다', author: '김애란' },
+        { title: '아버지의 해방일지', author: '정지아' },
+        { title: '아오이 가든', author: '편혜영' },
+        { title: '칼의 노래', author: '김훈' },
+        { title: '혼모노', author: '성해나' },
+        { title: '엄마를 부탁해', author: '신경숙' },
+        { title: '작별하지 않는다', author: '한강' },
+        { title: '네가 누구든 얼마나 외롭든', author: '김연수' },
+        { title: '어떤 작위의 세계', author: '정영문' },
+        { title: '홀', author: '편혜영' },
+        { title: '에세이스트의 책상', author: '배수아' },
+        { title: '피프티 피플', author: '정세랑' },
+        { title: '저녁의 구애', author: '편혜영' },
+        { title: '낭만적 사랑과 사회', author: '정이현' },
+        { title: '계속해보겠습니다', author: '황정은' },
+        { title: '뱀과 물', author: '배수아' },
+        { title: '달로', author: '한유주' },
+        { title: '일곱 해의 마지막', author: '김연수' },
+        { title: '각각의 계절', author: '권여선' },
+        { title: '검은 꽃', author: '김영하' },
+        { title: '더블', author: '박민규' },
+        { title: '최순덕 성령충만기', author: '이기호' },
+        { title: '두 사람의 인터내셔널', author: '김기태' },
+        { title: '한 명', author: '김숨' },
+        { title: '그들에게 린디합을', author: '손보미' },
+        { title: '밤은 노래한다', author: '김연수' },
+        { title: '철도원 삼대', author: '황석영' },
+        { title: '이중 작가 초롱', author: '이미상' },
+        { title: '너무 한낮의 연애', author: '김금희' },
+        { title: '내가 싸우듯이', author: '정지돈' },
+        { title: '빛의 과거', author: '은희경' },
+        { title: '7년의 밤', author: '정유정' }
+      ]
+    }
+  ];
+  var booklists = loadBooklists();
+
   var hadSampleAtLoad = Array.isArray(books) && books.some(isSampleBook);
   books = stripSamples(books);
   if (hadSampleAtLoad) { try { localStorage.setItem(LS_BOOKS, JSON.stringify(books)); } catch (e) {} }
@@ -1864,6 +2008,7 @@ button { cursor: pointer; }
     document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === state.tab ? 'true' : 'false'); });
     var appEl = document.querySelector('.app');
     if (appEl) appEl.setAttribute('data-tab', state.tab);
+    blUpdateBar();
   }
 
   /* ---------- 렌더: 책장 ---------- */
@@ -2236,7 +2381,13 @@ button { cursor: pointer; }
     var f = $('#sheet').querySelector('input[type="text"], .btn.primary');
     if (f && f.tagName === 'INPUT' && !$('#sheet').querySelector('input[value]:not([value=""])')) f.focus();
   }
-  function closeSheet() { $('#overlay').hidden = true; $('#sheet').innerHTML = ''; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+  function closeSheet() {
+    $('#overlay').hidden = true; $('#sheet').innerHTML = '';
+    var backToList = booklistReturn; booklistReturn = null;
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+    // 책 상세·수정에서 닫으면 보던 북리스트로 돌아온다
+    if (backToList) setTimeout(function () { blShowList(backToList); }, 60);
+  }
   var toastTimer;
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2600); }
 
@@ -2882,7 +3033,7 @@ button { cursor: pointer; }
   }
   $('#export').addEventListener('click', function () {
     if (!books.length) { toast('내려받을 책이 아직 없어요.'); return; }
-    var blob = new Blob([JSON.stringify({ app: 'dokseo', version: 1, books: books })], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ app: 'dokseo', version: 1, books: books, booklists: booklists })], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'dokseo-backup-' + TODAY + '.json';
     document.body.appendChild(a); a.click(); a.remove();
@@ -2896,10 +3047,14 @@ button { cursor: pointer; }
       try {
         var j = JSON.parse(fr.result), arr = Array.isArray(j) ? j : j.books;
         var ok = stripSamples(arr).filter(function (b) { return b && b.title && /^\d{4}-\d{2}-\d{2}$/.test(b.date || ''); }).map(normalize);
-        if (!ok.length) throw new Error('empty');
-        var map = {}; books.forEach(function (b) { map[b.id] = b; }); ok.forEach(function (b) { map[b.id] = b; });
-        books = Object.keys(map).map(function (k) { return map[k]; });
-        saveLocal(); render(); toast(ok.length + '권을 불러왔어요.');
+        var blOk = (j && !Array.isArray(j) && Array.isArray(j.booklists)) ? blMergeLists(j.booklists) : false;
+        if (!ok.length && !blOk) throw new Error('empty');
+        if (ok.length) {
+          var map = {}; books.forEach(function (b) { map[b.id] = b; }); ok.forEach(function (b) { map[b.id] = b; });
+          books = Object.keys(map).map(function (k) { return map[k]; });
+        }
+        saveLocal(); render();
+        toast(ok.length ? (ok.length + '권을 불러왔어요.') : '북리스트를 불러왔어요.');
       } catch (x) { toast('백업 파일을 읽을 수 없어요.'); }
     };
     fr.readAsText(f); e.target.value = '';
@@ -2978,7 +3133,8 @@ button { cursor: pointer; }
         version: 1,
         updated: new Date().toISOString(),
         goals: getGoals(),
-        books: pushBooks
+        books: pushBooks,
+        booklists: booklists
       };
       var jsonStr = JSON.stringify(payload, null, 2);
       var body = {
@@ -3056,6 +3212,10 @@ button { cursor: pointer; }
           if (/^\d{4}$/.test(yk) && gv > 0 && parseInt(lg[yk], 10) !== gv) { lg[yk] = gv; goalsChanged = true; }
         });
         if (goalsChanged) saveGoals(lg);
+      }
+      // 북리스트도 함께 맞춘다 (구버전 앱이 올린 파일에는 없으므로 그때는 로컬을 그대로 둔다)
+      if (j && !Array.isArray(j) && Array.isArray(j.booklists) && j.booklists.length) {
+        if (blMergeLists(j.booklists)) blUpdateBar();
       }
       var remote = stripSamples(arr.filter(function (b) { return b && b.title; })).map(normalize);
       if (remote.length > 0) {
@@ -3497,6 +3657,414 @@ button { cursor: pointer; }
   }
 
   if ($('#inspicBtn')) $('#inspicBtn').addEventListener('click', openInspic);
+
+
+  /* ---------- 북리스트 (추천 목록) · 2026-12-18 ----------
+     추천 목록의 책은 state.books(책장·목록·검색·통계)와 섞이지 않게 booklists에 따로 둔다.
+     리스트 항목은 {title, author}만 갖고, 내 책과는 제목(공백 무시)·저자 비교로 이어 붙인다.
+     아직 없는 책은 [+ 위시] 한 번으로 읽을 예정(state.books)에 담고, 서지는 뒤에서 조용히 채운다. */
+  var booklistReturn = null;
+  var blCurrent = null;
+  var blEditing = false;
+  var blAddOpen = false;
+
+  function blNormalizeList(l) {
+    l = (l && typeof l === 'object') ? l : {};
+    var items = Array.isArray(l.items) ? l.items : [];
+    return {
+      id: (typeof l.id === 'string' && l.id) ? l.id.slice(0, 40) : ('bl' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      name: String(l.name || '북리스트').slice(0, 60),
+      note: String(l.note || '').slice(0, 90),
+      builtin: !!l.builtin,
+      updated: (typeof l.updated === 'string') ? l.updated : '',
+      items: items.filter(function (it) { return it && it.title; }).slice(0, 300).map(function (it) {
+        return { title: String(it.title).slice(0, 120), author: String(it.author || '').slice(0, 60) };
+      })
+    };
+  }
+
+  function loadBooklists() {
+    var out = [];
+    try {
+      var raw = localStorage.getItem(LS_BOOKLISTS);
+      if (raw) { var j = JSON.parse(raw); if (Array.isArray(j)) out = j.map(blNormalizeList); }
+    } catch (e) { out = []; }
+    if (!out.length) out = BOOKLIST_SEED.map(blNormalizeList);
+    return out;
+  }
+
+  function saveBooklists() {
+    try { localStorage.setItem(LS_BOOKLISTS, JSON.stringify(booklists)); } catch (e) {}
+    blUpdateBar();
+    if (typeof triggerGhSync === 'function') triggerGhSync();
+  }
+
+  function blListById(id) {
+    for (var i = 0; i < booklists.length; i++) if (booklists[i].id === id) return booklists[i];
+    return null;
+  }
+
+  /* 제목·저자 비교: 공백과 문장부호를 지우고 비교한다 */
+  function blKey(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u00a0]+/g, '')
+      .replace(/[《》〈〉「」『』\[\]{}()<>·,.:;'"!?~\/\\\-–—_]/g, '');
+  }
+  function blTitleKey(t) { return blKey(String(t || '').split(' - ')[0]); }
+  function blAuthorTokens(a) {
+    return String(a || '').split(/[,，、\/]/).map(function (x) {
+      return blKey(x).replace(/(지음|옮김|저|글|역)$/, '');
+    }).filter(Boolean);
+  }
+  function blTitleHit(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    var short = a.length <= b.length ? a : b;
+    var long = a.length <= b.length ? b : a;
+    // '제목 부제'나 '(개정판)'처럼 덧붙은 경우까지 잇는다. 한두 글자 제목은 정확히 같을 때만.
+    return short.length >= 3 && long.indexOf(short) === 0;
+  }
+  function blAuthorHit(aTok, bTok) {
+    if (!aTok.length || !bTok.length) return true;
+    var i, k;
+    for (i = 0; i < aTok.length; i++) for (k = 0; k < bTok.length; k++) if (aTok[i] === bTok[k]) return true;
+    for (i = 0; i < aTok.length; i++) for (k = 0; k < bTok.length; k++) {
+      if (aTok[i].length >= 2 && bTok[k].length >= 2 && (aTok[i].indexOf(bTok[k]) >= 0 || bTok[k].indexOf(aTok[i]) >= 0)) return true;
+    }
+    return false;
+  }
+  function blFindBook(item) {
+    if (!item) return null;
+    var tk = blTitleKey(item.title), at = blAuthorTokens(item.author), i;
+    var hits = [];
+    for (i = 0; i < books.length; i++) {
+      var b = books[i];
+      if (!b || b.sample || !b.title) continue;
+      if (!blTitleHit(blTitleKey(b.title), tk)) continue;
+      if (!blAuthorHit(at, blAuthorTokens(b.author))) continue;
+      hits.push(b);
+    }
+    if (!hits.length) return null;
+    var rank = function (b) { return b.status === 'finished' ? 0 : (b.status === 'reading' ? 1 : 2); };
+    hits.sort(function (x, y) {
+      var rx = rank(x), ry = rank(y);
+      if (rx !== ry) return rx - ry;
+      return (String(x.date) < String(y.date)) ? 1 : -1;
+    });
+    return hits[0];
+  }
+  function blStatusOf(b) {
+    if (!b) return null;
+    if (b.status === 'finished') return { cls: 'fin', label: '완독' };
+    if (b.status === 'reading') return { cls: 'read', label: '읽는 중' };
+    return { cls: 'wish', label: '읽을 예정' };
+  }
+  function blStats(l) {
+    var s = { total: 0, fin: 0, read: 0, wish: 0, none: 0 };
+    if (!l) return s;
+    s.total = l.items.length;
+    l.items.forEach(function (it) {
+      var b = blFindBook(it);
+      if (!b) { s.none++; return; }
+      if (b.status === 'finished') s.fin++;
+      else if (b.status === 'reading') s.read++;
+      else s.wish++;
+    });
+    return s;
+  }
+
+  function blUpdateBar() {
+    var prog = document.getElementById('blProg');
+    if (!prog) return;
+    var l = booklists[0];
+    if (!l) { prog.textContent = ''; return; }
+    var s = blStats(l);
+    prog.textContent = '완독 ' + s.fin + '/' + s.total;
+  }
+
+  function openBooklist() {
+    booklistReturn = null;
+    blShowIndex();
+  }
+
+  function blShowIndex() {
+    blCurrent = null; blEditing = false; blAddOpen = false;
+    var cards = booklists.map(function (l) {
+      var st = blStats(l);
+      var pct = st.total ? Math.round((st.fin / st.total) * 100) : 0;
+      return '<button type="button" class="bl-card" data-bl-list="' + esc(l.id) + '">' +
+        '<div class="bl-card-top"><b>' + esc(l.name) + '</b><span class="bl-card-n">' + st.total + '권</span></div>' +
+        (l.note ? '<div class="bl-note">' + esc(l.note) + '</div>' : '') +
+        '<div class="bl-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="bl-card-meta">완독 ' + st.fin + ' / ' + st.total + (st.read ? ' · 읽는 중 ' + st.read : '') + (st.wish ? ' · 읽을 예정 ' + st.wish : '') + '</div>' +
+        '</button>';
+    }).join('');
+    openSheet('<div class="bl-head"><div class="bl-titlebox"><h2>북리스트</h2><div class="bl-sub">추천 목록과 내 책을 견줘 봐요</div></div></div>' +
+      '<p class="bl-lead">리스트를 열면 1번부터 차례로 내 책과 맞춰 완독·읽는 중을 표시해요. 아직 없는 책은 [+ 위시] 한 번으로 읽을 예정에 담깁니다.</p>' +
+      '<div class="bl-cards">' + cards + '</div>' +
+      '<div id="blNewBox"></div>' +
+      '<div class="actions"><button type="button" class="btn" id="blNewBtn">+ 새 리스트</button><button type="button" class="btn primary" id="blClose">닫기</button></div>');
+    document.getElementById('blClose').onclick = closeSheet;
+    document.getElementById('blNewBtn').onclick = blOpenNewForm;
+  }
+
+  function blOpenNewForm() {
+    var box = document.getElementById('blNewBox');
+    if (!box) return;
+    if (box.innerHTML) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="bl-addform">' +
+      '<div class="field"><label for="bl-new-name">새 리스트 이름</label><input id="bl-new-name" type="text" maxlength="60" placeholder="예: 2027년 함께 읽을 책"></div>' +
+      '<div class="actions" style="margin-top:0"><button type="button" class="btn" id="blNewCancel">취소</button><button type="button" class="btn primary" id="blNewSave">만들기</button></div>' +
+      '</div>';
+    document.getElementById('blNewCancel').onclick = function () { box.innerHTML = ''; };
+    document.getElementById('blNewSave').onclick = function () {
+      var inp = document.getElementById('bl-new-name');
+      var name = inp ? inp.value.trim() : '';
+      if (!name) { if (inp) inp.focus(); return; }
+      var l = blNormalizeList({ id: 'bl' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name.slice(0, 60), builtin: false, updated: new Date().toISOString(), items: [] });
+      booklists.push(l);
+      saveBooklists();
+      blShowList(l.id);
+      toast('《' + l.name + '》 리스트를 만들었어요.');
+    };
+    var ni = document.getElementById('bl-new-name');
+    if (ni) ni.focus();
+  }
+
+  function blShowList(id) {
+    if (!blListById(id)) { blShowIndex(); return; }
+    blCurrent = id;
+    blEditing = false;
+    blAddOpen = false;
+    booklistReturn = null;
+    blPaintList();
+  }
+
+  function blRowHtml(it, i) {
+    var b = blFindBook(it);
+    var st = blStatusOf(b);
+    var right = st
+      ? '<span class="bl-badge ' + st.cls + '">' + st.label + '</span>'
+      : '<button type="button" class="bl-wish" data-bl-wish="' + i + '">+ 위시</button>';
+    return '<div class="bl-row' + (b ? ' matched' : '') + '"' + (b ? ' data-bl-book="' + esc(b.id) + '"' : '') + '>' +
+      '<span class="bl-n">' + pad(i + 1) + '</span>' +
+      '<span class="bl-t"><b>' + esc(it.title) + '</b>' + (it.author ? '<em>' + esc(it.author) + '</em>' : '') + '</span>' +
+      right +
+      '<button type="button" class="bl-x" data-bl-del="' + i + '" aria-label="' + esc(it.title) + ' 삭제">✕</button>' +
+    '</div>';
+  }
+
+  function blPaintList() {
+    var l = blListById(blCurrent);
+    if (!l) { blShowIndex(); return; }
+    var st = blStats(l);
+    var pct = st.total ? Math.round((st.fin / st.total) * 100) : 0;
+    var rows = l.items.map(blRowHtml).join('') || '<div class="bl-empty">아직 담긴 책이 없어요.<br>아래 [+ 항목 추가]로 책을 넣어 보세요.</div>';
+    var sheetEl = document.getElementById('sheet');
+    var keepScroll = sheetEl ? sheetEl.scrollTop : 0;
+    openSheet('<div class="bl-detail' + (blEditing ? ' editing' : '') + '">' +
+      '<div class="bl-head">' +
+        '<button type="button" class="bl-back" id="blBack" aria-label="북리스트 목록으로">‹</button>' +
+        '<div class="bl-titlebox"><h2>' + esc(l.name) + '</h2><div class="bl-sub">' + st.total + '권' + (l.note ? ' · ' + esc(l.note) : '') + '</div></div>' +
+        '<button type="button" class="bl-edit' + (blEditing ? ' on' : '') + '" id="blEdit">' + (blEditing ? '완료' : '편집') + '</button>' +
+      '</div>' +
+      (st.total ? '<div class="bl-sum">' +
+        '<div class="bl-sum-top"><b>' + st.total + '권 중 ' + st.fin + '권 완독</b><span>' + pct + '%</span></div>' +
+        '<div class="bl-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="bl-legend">' + [st.fin ? '완독 ' + st.fin + '권' : '', st.read ? '읽는 중 ' + st.read + '권' : '', st.wish ? '읽을 예정 ' + st.wish + '권' : '', st.none ? '내 책에 없음 ' + st.none + '권' : ''].filter(Boolean).join(' · ') + '</div>' +
+      '</div>' : '') +
+      '<div class="bl-items">' + rows + '</div>' +
+      (blAddOpen ? blAddFormHtml() : '') +
+      '<div class="actions">' +
+        (blEditing && !l.builtin ? '<button type="button" class="btn danger" id="blDelList">리스트 삭제</button>' : '') +
+        '<button type="button" class="btn" id="blAddItem">+ 항목 추가</button>' +
+        '<button type="button" class="btn primary" id="blDone">닫기</button>' +
+      '</div>' +
+    '</div>');
+    if (sheetEl) { var se = document.getElementById('sheet'); if (se) se.scrollTop = keepScroll; }
+
+    document.getElementById('blBack').onclick = function () { blShowIndex(); };
+    document.getElementById('blEdit').onclick = function () { blEditing = !blEditing; blPaintList(); };
+    document.getElementById('blAddItem').onclick = function () { blAddOpen = !blAddOpen; blPaintList(); };
+    document.getElementById('blDone').onclick = closeSheet;
+    blBindAddForm();
+    var delBtn = document.getElementById('blDelList');
+    if (delBtn) {
+      var armed = false;
+      delBtn.onclick = function () {
+        if (!armed) { armed = true; this.textContent = '정말 삭제'; return; }
+        var cur = blListById(blCurrent);
+        if (!cur) return;
+        booklists = booklists.filter(function (x) { return x.id !== cur.id; });
+        saveBooklists();
+        blShowIndex();
+        toast('리스트를 삭제했어요.');
+      };
+    }
+  }
+
+  function blAddFormHtml() {
+    return '<div class="bl-addform">' +
+      '<div class="two">' +
+        '<div class="field"><label for="bl-i-title">제목</label><input id="bl-i-title" type="text" maxlength="120" placeholder="책 제목"></div>' +
+        '<div class="field"><label for="bl-i-author">저자</label><input id="bl-i-author" type="text" maxlength="60" placeholder="저자 (선택)"></div>' +
+      '</div>' +
+      '<div class="actions" style="margin-top:0"><button type="button" class="btn" id="blAddCancel">취소</button><button type="button" class="btn primary" id="blAddSave">추가</button></div>' +
+      '</div>';
+  }
+
+  function blBindAddForm() {
+    var save = document.getElementById('blAddSave');
+    if (!save) return;
+    document.getElementById('blAddCancel').onclick = function () { blAddOpen = false; blPaintList(); };
+    save.onclick = function () {
+      var ti = document.getElementById('bl-i-title');
+      var au = document.getElementById('bl-i-author');
+      var title = ti ? ti.value.trim() : '';
+      if (!title) { if (ti) ti.focus(); return; }
+      var l = blListById(blCurrent);
+      if (!l) return;
+      if (l.items.length >= 300) { toast('리스트 한 개에는 300권까지 담을 수 있어요.'); return; }
+      l.items.push({ title: title.slice(0, 120), author: (au ? au.value.trim() : '').slice(0, 60) });
+      l.updated = new Date().toISOString();
+      saveBooklists();
+      blAddOpen = false;
+      blPaintList();
+      toast('《' + title + '》 항목을 넣었어요.');
+    };
+    var ti2 = document.getElementById('bl-i-title');
+    if (ti2) ti2.focus();
+  }
+
+  function blDeleteItem(i) {
+    var l = blListById(blCurrent);
+    if (!l || !l.items[i]) return;
+    var it = l.items[i];
+    l.items.splice(i, 1);
+    l.updated = new Date().toISOString();
+    saveBooklists();
+    blPaintList();
+    toast('《' + it.title + '》 항목을 지웠어요.');
+  }
+
+  /* [+ 위시]: 서지 없이 바로 읽을 예정에 담고, 카카오·예스24에서 서지를 뒤에서 채운다 */
+  function blAddWish(i) {
+    var l = blListById(blCurrent);
+    if (!l || !l.items[i]) return;
+    var it = l.items[i];
+    if (blFindBook(it)) { blPaintList(); return; }
+    var conf = GENRE_CONFIG['문학'];
+    var book = {
+      id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      title: it.title, author: it.author || '',
+      translator: '', publisher: '', pubDate: '', link: '',
+      genre: '문학', status: 'wishlist', readPages: 0, pages: 0,
+      date: TODAY, rating: 0, color: conf.color, cover: null, spineCover: null,
+      readDates: [], memo: ''
+    };
+    saveBook(book);
+    render();
+    toast('《' + it.title + '》 읽을 예정으로 담았어요.');
+    blPaintList();
+    blEnrichWish(book.id, it);
+  }
+
+  function blCoverDataUrl(blob) {
+    return new Promise(function (resolve) {
+      if (!blob || blob.size < 500) { resolve(null); return; }
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var W = 200, sc = Math.min(1, W / (img.width || W));
+            var w = Math.max(1, Math.round((img.width || W) * sc)), h = Math.max(1, Math.round((img.height || W) * sc));
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.8));
+          } catch (e) { resolve(null); }
+        };
+        img.onerror = function () { resolve(null); };
+        img.src = fr.result;
+      };
+      fr.onerror = function () { resolve(null); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  function blEnrichWish(id, item) {
+    if (!id || !item) return;
+    searchBooks(item.title).then(function (res) {
+      var want = blTitleKey(item.title), tok = blAuthorTokens(item.author);
+      var pick = (res.items || []).filter(function (x) {
+        return blTitleHit(blTitleKey(x.title), want) && blAuthorHit(tok, blAuthorTokens(x.author));
+      })[0];
+      if (!pick) return;
+      var b = byId(id);
+      if (!b) return;
+      // 이미 앱에 손댄 값은 덮지 않고 빈 칸만 채운다
+      if (!b.publisher) b.publisher = pick.publisher || '';
+      if (!b.pubDate) b.pubDate = pick.pubDate || '';
+      if (!b.link) b.link = pick.link || '';
+      if (!b.translator) b.translator = pick.translator || '';
+      saveLocal();
+      if (pick.isbn) {
+        fetchPages(pick.isbn).then(function (pg) {
+          var bb = byId(id);
+          if (bb && pg && pg.pages > 0 && !(+bb.pages)) { bb.pages = Math.min(3000, pg.pages); saveLocal(); }
+        }).catch(function () {});
+      }
+      fetchYes24Data(pick.title, pick.isbn).then(function (yd) {
+        var bb = byId(id);
+        if (!bb || !yd) return;
+        if (yd.spineCover && !bb.spineCover) bb.spineCover = yd.spineCover;
+        if (yd.pages && !(+bb.pages)) bb.pages = Math.min(3000, yd.pages);
+        saveLocal();
+      }).catch(function () {});
+      var cu = pick.coverHd || pick.cover;
+      if (cu) fetchCoverBlob(cu).then(blCoverDataUrl).then(function (du) {
+        var bb = byId(id);
+        if (bb && du && !bb.cover) { bb.cover = du; saveLocal(); }
+      }).catch(function () {});
+    }).catch(function () {});
+  }
+
+  /* 원격·백업 파일의 북리스트 합치기: 같은 id는 더 최근 updated가 이긴다 */
+  function blMergeLists(list) {
+    if (!Array.isArray(list) || !list.length) return false;
+    var changed = false;
+    var map = {};
+    booklists.forEach(function (l) { map[l.id] = l; });
+    list.map(blNormalizeList).forEach(function (rl) {
+      var cur = map[rl.id];
+      if (!cur) { booklists.push(rl); map[rl.id] = rl; changed = true; return; }
+      if (String(rl.updated || '') > String(cur.updated || '')) {
+        cur.name = rl.name || cur.name;
+        cur.note = rl.note || cur.note;
+        cur.items = rl.items;
+        cur.updated = rl.updated;
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(LS_BOOKLISTS, JSON.stringify(booklists)); } catch (e) {}
+    }
+    return changed;
+  }
+
+  function blSheetClick(e) {
+    var card = e.target.closest('[data-bl-list]');
+    if (card) { blShowList(card.getAttribute('data-bl-list')); return; }
+    var wish = e.target.closest('[data-bl-wish]');
+    if (wish) { e.preventDefault(); e.stopPropagation(); blAddWish(parseInt(wish.getAttribute('data-bl-wish'), 10)); return; }
+    var del = e.target.closest('[data-bl-del]');
+    if (del) { e.preventDefault(); e.stopPropagation(); blDeleteItem(parseInt(del.getAttribute('data-bl-del'), 10)); return; }
+    var bk = e.target.closest('[data-bl-book]');
+    if (bk) { e.preventDefault(); booklistReturn = blCurrent; openDetail(bk.getAttribute('data-bl-book')); return; }
+  }
+
+  if (document.getElementById('booklistBtn')) document.getElementById('booklistBtn').addEventListener('click', openBooklist);
+  if (document.getElementById('sheet')) document.getElementById('sheet').addEventListener('click', blSheetClick);
 
   if (getGhToken()) {
     updateSyncBadge('synced');
