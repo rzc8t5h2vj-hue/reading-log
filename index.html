@@ -4065,6 +4065,7 @@ button { cursor: pointer; }
 
   if (document.getElementById('booklistBtn')) document.getElementById('booklistBtn').addEventListener('click', openBooklist);
   if (document.getElementById('sheet')) document.getElementById('sheet').addEventListener('click', blSheetClick);
+  if (document.getElementById('syncFooterBtn')) document.getElementById('syncFooterBtn').addEventListener('click', openSyncModal);
 
   if (getGhToken()) {
     updateSyncBadge('synced');
