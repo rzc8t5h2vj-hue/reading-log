@@ -1,7 +1,7 @@
 {
   "app": "dokseo",
   "version": 1,
-  "updated": "2026-12-18T01:32:48.367Z",
+  "updated": "2026-12-18T01:33:15.511Z",
   "goals": {
     "2026": 12
   },
@@ -90,7 +90,8 @@
       "readDates": [
         "2026-11-15"
       ],
-      "memo": "끝가지 텐션을 유지하기 어려운가? 너무 허무하게 끝남. \n그래서 분명히 읽은거 같은데? 했는데도 전혀 스토리가 기억나지 않았나 봄"
+      "memo": "끝가지 텐션을 유지하기 어려운가? 너무 허무하게 끝남. \n그래서 분명히 읽은거 같은데? 했는데도 전혀 스토리가 기억나지 않았나 봄",
+      "_badSpine": true
     },
     {
       "id": "bmwg5718kyd6f",
@@ -494,6 +495,27 @@
         "2026-12-11"
       ],
       "memo": ""
+    },
+    {
+      "id": "bmxsbdolx80fl",
+      "title": "네가 누구든 얼마나 외롭든",
+      "author": "김연수",
+      "translator": "",
+      "publisher": "문학동네",
+      "pubDate": "2014-01-15",
+      "link": "https://search.daum.net/search?w=bookpage&bookId=691325&q=%EB%84%A4%EA%B0%80+%EB%88%84%EA%B5%AC%EB%93%A0+%EC%96%BC%EB%A7%88%EB%82%98+%EC%99%B8%EB%A1%AD%EB%93%A0",
+      "genre": "문학",
+      "status": "wishlist",
+      "readPages": 0,
+      "pages": 416,
+      "date": "2026-12-18",
+      "rating": 0,
+      "color": "#BFAAD4",
+      "cover": null,
+      "spineCover": "https://image.yes24.com/goods/11935979/SIDE/XL",
+      "readDates": [],
+      "memo": "",
+      "_spineChecked": true
     }
   ],
   "booklists": [
