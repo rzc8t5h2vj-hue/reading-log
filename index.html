@@ -1616,6 +1616,104 @@ button { cursor: pointer; }
 .bl-addform { margin-top: 12px; padding: 13px 14px 3px; border: 1.5px dashed var(--card-line); border-radius: 14px; background: #FBF6EF; }
 .bl-addform .two { gap: 10px; }
 .bl-addform .field { margin-bottom: 10px; }
+
+/* ---------- 내 서고 (시안 B · 2027-01-02) : 책장 상단 진입 버튼 + 별도 서고 화면 ---------- */
+.entry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.entry-row .booklist-bar { margin: 0; height: 44px; padding: 0 9px; gap: 6px; font-size: 12.5px; min-width: 0; }
+.entry-row .booklist-bar .bl-ico { width: 21px; height: 21px; border-radius: 6px; }
+.entry-row .booklist-bar .bl-label { font-size: 12.5px; white-space: nowrap; }
+.entry-row .booklist-bar .bl-prog { font-size: 10.5px; }
+.booklist-bar.lib-entry { border-color: rgba(200, 90, 50, 0.5); background: #FBF4EE; }
+.booklist-bar.lib-entry .bl-ico { background: rgba(200, 90, 50, 0.12); }
+.lib-entry-n { flex: none; font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.lib-entry-n:empty { display: none; }
+
+body.lib-open { overflow: hidden; }
+.lib-view {
+  position: fixed; left: 0; right: 0; top: 0; bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  width: 100%; max-width: 600px; margin: 0 auto; z-index: 80;
+  background: var(--bg-color); color: var(--fg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.lib-page { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.lib-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 10px; }
+.lib-h1 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--fg); }
+.lib-sub { margin-top: 3px; font-size: 12px; color: var(--muted); }
+.lib-close { flex: none; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid #DFD2C2; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700; display: grid; place-items: center; cursor: pointer; }
+.lib-close:hover { border-color: var(--accent); color: var(--accent); }
+.lib-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 22px; }
+
+.lib-summary { display: grid; grid-template-columns: 1fr 1fr 1.25fr; background: var(--surface); border: 1px solid var(--card-line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+.lib-summary:empty { display: none; }
+.lib-sum { padding: 11px 3px 10px; text-align: center; border-right: 1px solid var(--line); min-width: 0; }
+.lib-sum:last-child { border-right: 0; }
+.lib-sum b { display: block; font-size: 15px; font-weight: 800; color: var(--fg); letter-spacing: -0.02em; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lib-sum b small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 1px; }
+.lib-sum span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.lib-sum.accent b { color: var(--accent); }
+
+.lib-searchwrap { display: flex; align-items: center; gap: 8px; background: #FBF6EF; border: 1px solid #E2D4C5; border-radius: 12px; padding: 0 11px; height: 42px; margin-bottom: 10px; }
+.lib-searchwrap svg { flex: none; color: #4B382F; }
+.lib-searchwrap input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 13.5px; color: var(--fg); -webkit-appearance: none; appearance: none; }
+.lib-searchwrap input::placeholder { color: #A08B7D; }
+.lib-searchwrap input::-webkit-search-cancel-button, .lib-searchwrap input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.lib-searchwrap .search-clear { display: none; }
+.lib-searchwrap.has-q .search-clear { display: inline-flex; }
+
+.lib-allbar { display: flex; align-items: center; gap: 8px; width: 100%; margin: 2px 0; padding: 12px 14px; background: #FBF4EE; border: 1px solid rgba(200, 90, 50, 0.45); border-radius: 14px; cursor: pointer; text-align: left; }
+.lib-allbar:hover { border-color: var(--accent); }
+.lib-allbar b { font-size: 13.5px; font-weight: 800; color: var(--fg); letter-spacing: -0.01em; }
+.lib-allbar .lib-all-n { font-size: 13px; font-weight: 800; color: var(--accent); }
+.lib-allbar .lib-all-sub { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.lib-sechead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 15px 2px 8px; font-size: 11.5px; color: var(--muted); }
+.lib-sechead b { font-size: 12px; font-weight: 700; color: #5C4B40; letter-spacing: -0.01em; }
+.lib-folders { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.lib-folder { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 12px 13px 11px; background: var(--surface); border: 1px solid #E2D6CA; border-radius: 14px; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.lib-folder:hover { border-color: var(--accent); box-shadow: 0 6px 16px -10px rgba(60, 35, 20, 0.55); }
+.lib-folder:active { transform: scale(0.995); }
+.lib-folder.hl { border-color: var(--accent); background: #FBF4EE; }
+.lib-f-name { max-width: 100%; font-size: 13px; font-weight: 700; color: var(--fg); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-f-count { font-size: 19px; font-weight: 800; color: var(--fg); line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lib-f-count small { margin-left: 2px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.lib-f-sub { max-width: 100%; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-note { margin: 16px 0 0; padding: 9px 12px; border-radius: 10px; background: #EFE6DC; font-size: 11px; line-height: 1.5; color: #5C4B40; }
+.lib-empty { padding: 34px 10px; text-align: center; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.lib-empty .btn { margin-top: 12px; }
+
+.lib-listhead { display: flex; align-items: center; gap: 10px; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 8px; }
+.lib-backbtn { flex: none; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.lib-backbtn:hover { border-color: var(--accent); color: var(--accent); }
+.lib-listtitle { flex: 1; min-width: 0; }
+.lib-listtitle h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-listtitle span { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.lib-tools { display: flex; gap: 8px; padding: 0 16px; margin-bottom: 8px; }
+.lib-tools .lib-searchwrap { flex: 1; min-width: 0; height: 38px; margin-bottom: 0; padding: 0 10px; }
+.lib-tools .lib-searchwrap input { font-size: 12.5px; }
+.lib-sort { flex: none; height: 38px; padding: 0 8px; border: 1px solid #E2D4C5; border-radius: 12px; background: #FBF6EF; color: var(--fg); font-size: 12px; font-weight: 700; }
+.lib-listmeta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 2px 2px 8px; font-size: 11.5px; color: var(--muted); }
+.lib-listmeta b { color: var(--fg); font-weight: 700; }
+.lib-cards { display: flex; flex-direction: column; gap: 8px; }
+.lib-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; background: var(--surface); border: 1px solid #E2D6CA; border-radius: 14px; }
+.lib-card-main { flex: 1; min-width: 0; padding: 0; border: 0; background: none; text-align: left; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.lib-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--fg); word-break: keep-all; }
+.lib-subtitle { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.lib-tag { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: #EFE6DC; color: #5C4B40; white-space: nowrap; }
+.lib-card-right { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 4px; }
+.lib-wish { flex: none; height: 30px; padding: 0 10px; border: 1px solid #E4C1B2; border-radius: 10px; background: #FBF1EB; color: var(--accent); font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.lib-wish:hover { border-color: var(--accent); background: rgba(200, 90, 50, 0.12); }
+
+.lib-detail { padding-bottom: 2px; }
+.lib-d-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: var(--accent); margin-bottom: 5px; }
+.lib-detail h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; }
+.lib-d-subtitle { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin-bottom: 2px; }
+.lib-d-state { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: 11.5px; color: var(--muted); }
+.lib-dl { margin: 14px 0 4px; display: grid; grid-template-columns: 62px 1fr; gap: 8px 10px; font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 12px; }
+.lib-dl dt { color: var(--muted); font-weight: 600; }
+.lib-dl dd { margin: 0; color: var(--fg); font-weight: 500; min-width: 0; word-break: break-word; }
+.lib-d-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.lib-d-none { color: #A08B7D; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -1654,16 +1752,28 @@ button { cursor: pointer; }
 
 
 
-  <button type="button" class="booklist-bar" id="booklistBtn" aria-haspopup="dialog" aria-label="북리스트 열기">
-    <span class="bl-ico">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.2h7M8.5 12h7M8.5 15.8h4"/></svg>
-    </span>
-    <span class="bl-label">북리스트</span>
-    <span class="bl-prog" id="blProg"></span>
-    <span class="bl-chev">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    </span>
-  </button>
+  <div class="entry-row">
+    <button type="button" class="booklist-bar lib-entry" id="libraryBtn" aria-haspopup="dialog" aria-label="내 서고 열기">
+      <span class="bl-ico">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="bl-label">내 서고</span>
+      <span class="lib-entry-n" id="libEntryCount"></span>
+      <span class="bl-chev">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </span>
+    </button>
+    <button type="button" class="booklist-bar" id="booklistBtn" aria-haspopup="dialog" aria-label="북리스트 열기">
+      <span class="bl-ico">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.2h7M8.5 12h7M8.5 15.8h4"/></svg>
+      </span>
+      <span class="bl-label">북리스트</span>
+      <span class="bl-prog" id="blProg"></span>
+      <span class="bl-chev">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </span>
+    </button>
+  </div>
 
   <div class="notice" id="notice" hidden><b>아직 꽂힌 책이 없어요.</b> 위쪽 [+ 책 추가]로 첫 책을 등록해 보세요.</div>
   <main id="view"></main>
@@ -1698,6 +1808,52 @@ button { cursor: pointer; }
 
 <div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
+
+<section class="lib-view" id="libraryView" hidden aria-label="내 서고">
+  <div class="lib-page" id="libHome">
+    <div class="lib-top">
+      <div>
+        <h1 class="lib-h1">내 서고</h1>
+        <div class="lib-sub" id="libHomeSub">서가별 폴더로 보기</div>
+      </div>
+      <button type="button" class="lib-close" id="libClose" aria-label="내 서고 닫기">✕</button>
+    </div>
+    <div class="lib-scroll" id="libHomeScroll">
+      <div class="lib-summary" id="libSummary"></div>
+      <div class="lib-searchwrap" id="libSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="libSearch" type="search" placeholder="제목·부제·저자·출판사·ISBN 검색" aria-label="내 서고 검색" autocomplete="off">
+        <button type="button" class="search-clear" id="libSearchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div id="libHomeBody"></div>
+    </div>
+  </div>
+  <div class="lib-page" id="libList" hidden>
+    <div class="lib-listhead">
+      <button type="button" class="lib-backbtn" id="libBack">← 폴더</button>
+      <div class="lib-listtitle"><h2 id="libListTitle"></h2><span id="libListSub"></span></div>
+    </div>
+    <div class="lib-tools">
+      <div class="lib-searchwrap" id="libFolderSearchWrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="libFolderSearch" type="search" placeholder="이 폴더에서 검색" aria-label="폴더 안 검색" autocomplete="off">
+        <button type="button" class="search-clear" id="libFolderSearchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <select id="libSort" class="lib-sort" aria-label="정렬">
+        <option value="title">제목순</option>
+        <option value="author">저자순</option>
+        <option value="added">등록일순</option>
+        <option value="pages">쪽수순</option>
+        <option value="price">가격순</option>
+        <option value="rating">별점순</option>
+      </select>
+    </div>
+    <div class="lib-scroll" id="libListScroll">
+      <div class="lib-listmeta" id="libListMeta"></div>
+      <div class="lib-cards" id="libListBody"></div>
+    </div>
+  </div>
+</section>
 
 <script>
 (function () {
@@ -4098,6 +4254,598 @@ button { cursor: pointer; }
   if (document.getElementById('booklistBtn')) document.getElementById('booklistBtn').addEventListener('click', openBooklist);
   if (document.getElementById('sheet')) document.getElementById('sheet').addEventListener('click', blSheetClick);
   if (document.getElementById('syncFooterBtn')) document.getElementById('syncFooterBtn').addEventListener('click', openSyncModal);
+
+  /* ---------- 내 서고 (BookList 모든 책 513권 · 시안 B) · 2027-01-02 ----------
+     513권은 library-data.json으로 따로 두고 '내 서고'를 열 때 지연 로드한다.
+     state.books(책장·달력·목록·통계)와는 섞지 않고, 이미 내 책에 있는 책은
+     ISBN·정규화 제목으로 대조해 완독/읽는 중/위시 배지를 단다.
+     내 책에 없는 책의 [+ 위시]는 기존 saveBook·깃허브 동기화·blEnrichWish를 그대로 쓴다. */
+  var LS_LIBRARY_CACHE = 'dokseo.library.cache.v1';
+  var LIB_ALL = '__all__';
+  var LIB_NOSHELF = '__noshelf__';
+  var LIB_SOURCE_TAGS = ['리디 대여', '을유세계문학 - 리디', '펭귄 클래식 - yes24', '리디 구매', 'yes24 구매', 'yes24 대여', '완독'];
+  var LIB_GENRE_TAGS = ['문학', '경제경영', '인문학', '에세이', '과학', '역사', '사회과학', '고전', '예술', '대중문화', '판타지', '무협'];
+  var LIB_SOURCE_META = {
+    '리디 대여': { name: '리디 대여', sub: '문학 중심' },
+    '을유세계문학 - 리디': { name: '을유세계문학', sub: '리디' },
+    '펭귄 클래식 - yes24': { name: '펭귄 클래식', sub: 'yes24' },
+    '리디 구매': { name: '리디 구매', sub: '소장 도서' },
+    'yes24 구매': { name: 'yes24 구매', sub: '소장 도서' },
+    'yes24 대여': { name: 'yes24 대여', sub: '대여 도서' },
+    '완독': { name: '✓ 완독 표시', sub: '' }
+  };
+  var libData = null;
+  var libLoading = null;
+  var libState = { open: false, view: 'home', tag: '', q: '', fq: '', sort: 'title' };
+
+  function libFmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  function libNormalizeData(j) {
+    var list = (Array.isArray(j && j.books) ? j.books : []).filter(function (it) { return it && it.title; }).map(function (it, i) {
+      return {
+        id: String(it.id || ('L' + ('000' + (i + 1)).slice(-4))),
+        title: String(it.title || ''),
+        subtitle: String(it.subtitle || ''),
+        author: String(it.author || ''),
+        publisher: String(it.publisher || ''),
+        pubDate: String(it.pubDate || ''),
+        pages: parseInt(it.pages, 10) || 0,
+        price: parseInt(it.price, 10) || 0,
+        isbn: String(it.isbn || ''),
+        rating: parseFloat(it.rating) || 0,
+        shelves: Array.isArray(it.shelves) ? it.shelves.map(String).filter(Boolean) : [],
+        added: String(it.added || ''),
+        memo: String(it.memo || '')
+      };
+    });
+    return {
+      count: list.length,
+      totalPrice: parseInt(j && j.totalPrice, 10) || list.reduce(function (s, b) { return s + b.price; }, 0),
+      totalPages: parseInt(j && j.totalPages, 10) || 0,
+      books: list
+    };
+  }
+
+  function libCacheRead() {
+    try {
+      var raw = localStorage.getItem(LS_LIBRARY_CACHE);
+      if (!raw) return null;
+      var j = JSON.parse(raw);
+      if (j && Array.isArray(j.books) && j.books.length) return libNormalizeData(j);
+    } catch (e) {}
+    return null;
+  }
+
+  function libSetEntryCount(n) {
+    var el = document.getElementById('libEntryCount');
+    if (el) el.textContent = n ? String(n) : '';
+  }
+
+  function libLoad() {
+    if (libData) return Promise.resolve(libData);
+    if (libLoading) return libLoading;
+    libLoading = fetch('library-data.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !Array.isArray(j.books) || !j.books.length) throw new Error('empty');
+      libData = libNormalizeData(j);
+      try { localStorage.setItem(LS_LIBRARY_CACHE, JSON.stringify(libData)); } catch (e) {}
+      libLoading = null;
+      libSetEntryCount(libData.count);
+      return libData;
+    }).catch(function () {
+      libLoading = null;
+      var cached = libCacheRead();
+      if (cached) { libData = cached; libSetEntryCount(libData.count); return libData; }
+      throw new Error('library load failed');
+    });
+    return libLoading;
+  }
+
+  /* CSV 저자 문자열("홍길동 지음, 김철 옮김")을 앱의 저자·번역 칸으로 나눈다 */
+  function libParseAuthor(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return { author: '', translator: '' };
+    var authors = [], translators = [];
+    s.split(/[\/,]/).forEach(function (part) {
+      var p = part.replace(/\s*\((저자|글쓴이|지은이)\)\s*/g, ' ').trim();
+      if (!p) return;
+      var m = p.match(/^(.*?)\s*(지음|공저|저|글|엮음|편저|작품해설|주해|감수|옮김|번역|역)$/);
+      var name = (m ? m[1] : p).trim();
+      var role = m ? m[2] : '';
+      if (!name) return;
+      if (role === '옮김' || role === '번역' || role === '역') translators.push(name);
+      else if (role === '작품해설' || role === '주해' || role === '감수') return;
+      else authors.push(name);
+    });
+    if (!authors.length && !translators.length) authors.push(s);
+    return { author: authors.join(', '), translator: translators.join(', ') };
+  }
+
+  function libAuthorShort(raw) {
+    var pa = libParseAuthor(raw);
+    var s = pa.author || String(raw || '').trim();
+    if (!s) return '';
+    var parts = s.split(/,\s*/);
+    return parts.length > 1 ? (parts[0] + ' 외 ' + (parts.length - 1) + '명') : parts[0];
+  }
+
+  function libDateIso(s) {
+    var m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (!m) return '';
+    return m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+  }
+
+  function libNormTitle(s) { return blKey(String(s || '').split(' - ')[0]); }
+  function libNormIsbn(s) { return String(s || '').replace(/[^0-9Xx]/g, '').toUpperCase(); }
+
+  /* ISBN 또는 정규화 제목이 같은 내 독서기록의 책 — 완독 > 읽는 중 > 위시 순으로 고른다 */
+  function libMatchBook(it) {
+    if (!it) return null;
+    var tk = libNormTitle(it.title);
+    var full = blKey(it.title + (it.subtitle ? ' ' + it.subtitle : ''));
+    var isbn = libNormIsbn(it.isbn);
+    var hits = [];
+    for (var i = 0; i < books.length; i++) {
+      var b = books[i];
+      if (!b || b.sample || !b.title) continue;
+      var bn = libNormIsbn(b.isbn);
+      var bt = libNormTitle(b.title);
+      var bfull = blKey(b.title);
+      if ((isbn && bn && bn === isbn) || (tk && (bt === tk || bfull === tk || bfull === full))) hits.push(b);
+    }
+    if (!hits.length) return null;
+    var rank = function (x) { return x.status === 'finished' ? 0 : (x.status === 'reading' ? 1 : 2); };
+    hits.sort(function (x, y) {
+      var rx = rank(x), ry = rank(y);
+      if (rx !== ry) return rx - ry;
+      return (String(x.date) < String(y.date)) ? 1 : -1;
+    });
+    return hits[0];
+  }
+
+  function libStatusBadge(b) {
+    if (!b) return '';
+    if (b.status === 'finished') return '<span class="bl-badge fin">완독</span>';
+    if (b.status === 'reading') return '<span class="bl-badge read">읽는 중</span>';
+    return '<span class="bl-badge wish">위시</span>';
+  }
+
+  function libSearchHit(b, q) {
+    var ql = String(q || '').trim().toLowerCase();
+    if (!ql) return true;
+    var hay = (b.title + ' ' + b.subtitle + ' ' + b.author + ' ' + b.publisher).toLowerCase();
+    if (hay.indexOf(ql) >= 0) return true;
+    var q2 = ql.replace(/[-\s]/g, '');
+    if (q2 && q2 !== ql && hay.replace(/[\s-]/g, '').indexOf(q2) >= 0) return true;
+    if (q2 && b.isbn.indexOf(q2) >= 0) return true;
+    return false;
+  }
+
+  function libSearchScore(b, ql) {
+    var t = b.title.toLowerCase();
+    if (t.indexOf(ql) === 0) return 0;
+    if (t.indexOf(ql) >= 0) return 1;
+    if (b.subtitle.toLowerCase().indexOf(ql) >= 0) return 2;
+    if (b.author.toLowerCase().indexOf(ql) >= 0) return 3;
+    return 4;
+  }
+
+  function libFolderData() {
+    var counts = {}, ratedDone = 0, doneCount = 0, noShelf = 0;
+    var genreSources = {};
+    libData.books.forEach(function (b) {
+      if (!b.shelves.length) { noShelf++; return; }
+      var uniq = {};
+      b.shelves.forEach(function (t) {
+        if (uniq[t]) return;
+        uniq[t] = 1;
+        counts[t] = (counts[t] || 0) + 1;
+        if (t === '완독') { doneCount++; if (b.rating > 0) ratedDone++; }
+      });
+      var src = b.shelves.filter(function (t) { return LIB_SOURCE_TAGS.indexOf(t) >= 0 && t !== '완독'; });
+      b.shelves.forEach(function (t) {
+        if (LIB_SOURCE_TAGS.indexOf(t) >= 0) return;
+        if (!genreSources[t]) genreSources[t] = {};
+        src.forEach(function (st) { genreSources[t][st] = (genreSources[t][st] || 0) + 1; });
+      });
+    });
+    var source = LIB_SOURCE_TAGS.filter(function (t) { return counts[t]; }).map(function (t) {
+      var meta = LIB_SOURCE_META[t] || { name: t, sub: '' };
+      var sub = meta.sub;
+      if (t === '완독') sub = '별점 ' + libFmt(ratedDone) + '권 포함';
+      return { tag: t, name: meta.name, count: counts[t], sub: sub };
+    });
+    var genreOrder = LIB_GENRE_TAGS.filter(function (t) { return counts[t]; });
+    var others = Object.keys(counts).filter(function (t) { return LIB_SOURCE_TAGS.indexOf(t) < 0 && LIB_GENRE_TAGS.indexOf(t) < 0; }).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+    var genre = genreOrder.concat(others).map(function (t) {
+      var sc = genreSources[t] || {};
+      var top = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; })[0];
+      var sub = top ? ((LIB_SOURCE_META[top] ? LIB_SOURCE_META[top].name : top).replace('✓ ', '') + ' ' + libFmt(sc[top])) : '장르';
+      return { tag: t, name: t, count: counts[t], sub: sub };
+    });
+    if (noShelf) genre.push({ tag: LIB_NOSHELF, name: '서가 없음', count: noShelf, sub: '서가 태그 없는 책' });
+    return { source: source, genre: genre, doneCount: doneCount, ratedDone: ratedDone };
+  }
+
+  function libPaintHomeState() {
+    var sub = document.getElementById('libHomeSub');
+    var sum = document.getElementById('libSummary');
+    if (!libData) {
+      if (sub) sub.textContent = '서가별 폴더로 보기';
+      if (sum) sum.innerHTML = '';
+      return;
+    }
+    var fd = libFolderData();
+    if (sub) sub.textContent = '서가별 폴더로 보기 · 총 ' + libFmt(libData.count) + '권';
+    if (sum) sum.innerHTML =
+      '<div class="lib-sum"><b>' + libFmt(libData.count) + '<small>권</small></b><span>총 권수</span></div>' +
+      '<div class="lib-sum"><b>' + libFmt(libData.totalPrice) + '<small>원</small></b><span>총 정가</span></div>' +
+      '<div class="lib-sum accent"><b>' + libFmt(fd.doneCount) + '<small>권</small></b><span>완독 태그</span></div>';
+  }
+
+  function libFolderHtml(f, hl) {
+    return '<button type="button" class="lib-folder' + (hl ? ' hl' : '') + '" data-lib-tag="' + esc(f.tag) + '">' +
+      '<span class="lib-f-name">' + esc(f.name) + '</span>' +
+      '<span class="lib-f-count">' + libFmt(f.count) + '<small>권</small></span>' +
+      '<span class="lib-f-sub">' + esc(f.sub || '') + '</span>' +
+    '</button>';
+  }
+
+  function libCardHtml(b) {
+    var m = libMatchBook(b);
+    var tags = b.shelves.map(function (t) { return '<span class="lib-tag">' + esc(t) + '</span>'; }).join('');
+    if (!b.shelves.length) tags = '<span class="lib-tag">서가 없음</span>';
+    var meta = [];
+    var au = libAuthorShort(b.author);
+    if (au) meta.push(au);
+    if (b.publisher) meta.push(b.publisher);
+    if (b.pages > 0) meta.push(libFmt(b.pages) + '쪽');
+    if (b.price > 0) meta.push(libFmt(b.price) + '원');
+    var right = m ? '<div class="lib-card-right">' + libStatusBadge(m) + '</div>'
+      : '<div class="lib-card-right"><button type="button" class="lib-wish" data-lib-wish="' + esc(b.id) + '" aria-label="' + esc(b.title) + ' 위시리스트에 담기">+ 위시</button></div>';
+    return '<div class="lib-card">' +
+      '<button type="button" class="lib-card-main" data-lib-book="' + esc(b.id) + '">' +
+        '<span class="lib-title">' + esc(b.title) + '</span>' +
+        (b.subtitle ? '<span class="lib-subtitle">' + esc(b.subtitle) + '</span>' : '') +
+        '<span class="lib-meta">' + esc(meta.join(' · ')) + '</span>' +
+        '<span class="lib-tags">' + tags + '</span>' +
+      '</button>' + right + '</div>';
+  }
+
+  function libPaintHomeBody() {
+    var body = document.getElementById('libHomeBody');
+    if (!body || !libData) return;
+    var q = libState.q.trim();
+    if (q) {
+      var ql = q.toLowerCase();
+      var hits = libData.books.filter(function (b) { return libSearchHit(b, ql); });
+      hits.sort(function (x, y) {
+        var sx = libSearchScore(x, ql), sy = libSearchScore(y, ql);
+        if (sx !== sy) return sx - sy;
+        return x.title.localeCompare(y.title, 'ko');
+      });
+      body.innerHTML = '<div class="lib-listmeta"><span><b>‘' + esc(q) + '’</b> 검색 결과</span><span>' + libFmt(hits.length) + '권</span></div>' +
+        (hits.length ? '<div class="lib-cards">' + hits.map(libCardHtml).join('') + '</div>' :
+          '<div class="lib-empty">‘' + esc(q) + '’에 맞는 책이 없어요.<br>제목·부제·저자·출판사·ISBN으로 다시 찾아보세요.</div>');
+      return;
+    }
+    var fd = libFolderData();
+    var html = '<button type="button" class="lib-allbar" data-lib-tag="' + LIB_ALL + '">' +
+      '<b>전체</b><span class="lib-all-n">' + libFmt(libData.count) + '권</span>' +
+      '<span class="lib-all-sub">총 정가 ' + libFmt(libData.totalPrice) + '원 ›</span></button>';
+    html += '<div class="lib-sechead"><b>구매·대여 / 전집</b><span>총 ' + libFmt(libData.count) + '권</span></div>';
+    html += '<div class="lib-folders">' + fd.source.map(function (f, i) { return libFolderHtml(f, i === 0); }).join('') + '</div>';
+    html += '<div class="lib-sechead"><b>장르 / 기타</b><span>' + fd.genre.length + '종</span></div>';
+    html += '<div class="lib-folders">' + fd.genre.map(function (f) { return libFolderHtml(f, false); }).join('') + '</div>';
+    html += '<div class="lib-note">폴더를 누르면 그 서가의 책 목록·검색·<b>+ 위시</b>가 열려요. ' + libFmt(libData.count) + '권은 책장·달력·통계와 따로 보관되고, 내 독서기록과 겹치는 책에는 완독·읽는 중·위시 배지가 붙어요.</div>';
+    body.innerHTML = html;
+  }
+
+  function libTagBooks(tag) {
+    if (!libData) return [];
+    if (tag === LIB_ALL) return libData.books;
+    if (tag === LIB_NOSHELF) return libData.books.filter(function (b) { return !b.shelves.length; });
+    return libData.books.filter(function (b) { return b.shelves.indexOf(tag) >= 0; });
+  }
+
+  function libTagTitle(tag) {
+    if (tag === LIB_ALL) return '전체';
+    if (tag === LIB_NOSHELF) return '서가 없음';
+    var meta = LIB_SOURCE_META[tag];
+    return meta ? meta.name.replace('✓ ', '') : tag;
+  }
+
+  function libSortBooks(list, mode) {
+    var arr = list.slice();
+    var byTitle = function (x, y) { return String(x.title).localeCompare(String(y.title), 'ko'); };
+    if (mode === 'author') {
+      arr.sort(function (x, y) {
+        var ax = libParseAuthor(x.author).author || x.author, ay = libParseAuthor(y.author).author || y.author;
+        return String(ax).localeCompare(String(ay), 'ko') || byTitle(x, y);
+      });
+    } else if (mode === 'added') {
+      arr.sort(function (x, y) { return (x.added === y.added) ? byTitle(x, y) : (x.added < y.added ? 1 : -1); });
+    } else if (mode === 'pages') {
+      arr.sort(function (x, y) { return (y.pages - x.pages) || byTitle(x, y); });
+    } else if (mode === 'price') {
+      arr.sort(function (x, y) { return (y.price - x.price) || byTitle(x, y); });
+    } else if (mode === 'rating') {
+      arr.sort(function (x, y) { return (y.rating - x.rating) || byTitle(x, y); });
+    } else {
+      arr.sort(byTitle);
+    }
+    return arr;
+  }
+
+  function libPaintList() {
+    if (!libData) return;
+    var tag = libState.tag;
+    var base = libTagBooks(tag);
+    var fq = libState.fq.trim().toLowerCase();
+    var shown = fq ? base.filter(function (b) { return libSearchHit(b, fq); }) : base;
+    shown = libSortBooks(shown, libState.sort);
+    document.getElementById('libListTitle').textContent = libTagTitle(tag);
+    document.getElementById('libListSub').textContent = libFmt(base.length) + '권' + (fq ? ' 중 ' + libFmt(shown.length) + '권' : '');
+    var matched = 0;
+    shown.forEach(function (b) { if (libMatchBook(b)) matched++; });
+    document.getElementById('libListMeta').innerHTML = '<span>' + (fq ? '‘' + esc(libState.fq.trim()) + '’ 검색' : '') + '</span><span>' + libFmt(shown.length) + '권' + (matched ? ' · 내 책 ' + libFmt(matched) + '권' : '') + '</span>';
+    var body = document.getElementById('libListBody');
+    if (!shown.length) {
+      body.innerHTML = '<div class="lib-empty">' + (fq ? '이 폴더에서 ‘' + esc(libState.fq.trim()) + '’에 맞는 책이 없어요.' : '이 폴더에 책이 없어요.') + '</div>';
+      return;
+    }
+    body.innerHTML = shown.map(libCardHtml).join('');
+  }
+
+  function libShowHomeBodyLoading() {
+    libPaintHomeState();
+    document.getElementById('libHomeBody').innerHTML = '<div class="lib-empty">내 서고를 불러오는 중…</div>';
+  }
+
+  function libShowHomeBodyError() {
+    libPaintHomeState();
+    document.getElementById('libHomeBody').innerHTML = '<div class="lib-empty">내 서고 데이터를 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 시도해 주세요.<br><button type="button" class="btn sm" data-lib-retry="1">다시 불러오기</button></div>';
+  }
+
+  function libOpen() {
+    libState.open = true;
+    libState.view = 'home';
+    libState.q = '';
+    libState.fq = '';
+    libState.tag = '';
+    document.body.classList.add('lib-open');
+    document.getElementById('libraryView').hidden = false;
+    document.getElementById('libHome').hidden = false;
+    document.getElementById('libList').hidden = true;
+    var si = document.getElementById('libSearch');
+    si.value = '';
+    document.getElementById('libSearchWrap').classList.remove('has-q');
+    document.getElementById('libHomeScroll').scrollTop = 0;
+    if (libData) {
+      libPaintHomeState();
+      libPaintHomeBody();
+    } else {
+      libShowHomeBodyLoading();
+      libLoad().then(function () {
+        if (!libState.open) return;
+        libPaintHomeState();
+        libPaintHomeBody();
+      }).catch(function () {
+        if (!libState.open) return;
+        libShowHomeBodyError();
+      });
+    }
+  }
+
+  function libClose() {
+    libState.open = false;
+    document.body.classList.remove('lib-open');
+    document.getElementById('libraryView').hidden = true;
+    var btn = document.getElementById('libraryBtn');
+    if (btn) { try { btn.focus(); } catch (e) {} }
+  }
+
+  function libOpenTag(tag) {
+    if (!libData || !tag) return;
+    libState.view = 'list';
+    libState.tag = tag;
+    libState.fq = '';
+    document.getElementById('libHome').hidden = true;
+    document.getElementById('libList').hidden = false;
+    var fi = document.getElementById('libFolderSearch');
+    fi.value = '';
+    document.getElementById('libFolderSearchWrap').classList.remove('has-q');
+    document.getElementById('libSort').value = libState.sort;
+    libPaintList();
+    document.getElementById('libListScroll').scrollTop = 0;
+  }
+
+  function libGoHome() {
+    libState.view = 'home';
+    libState.tag = '';
+    libState.fq = '';
+    document.getElementById('libList').hidden = true;
+    document.getElementById('libHome').hidden = false;
+    libPaintHomeState();
+    libPaintHomeBody();
+  }
+
+  function libGetBook(id) {
+    if (!libData) return null;
+    for (var i = 0; i < libData.books.length; i++) if (libData.books[i].id === id) return libData.books[i];
+    return null;
+  }
+
+  function libRefreshVisible() {
+    if (!libState.open || !libData) return;
+    libPaintHomeState();
+    if (libState.view === 'list') libPaintList();
+    else libPaintHomeBody();
+  }
+
+  function libOpenDetail(id) {
+    var b = libGetBook(id);
+    if (!b) return;
+    var m = libMatchBook(b);
+    var pa = libParseAuthor(b.author);
+    var genre = guessGenre(b.title, pa.author, b.publisher);
+    var ratingHtml = b.rating > 0 ? stars(b.rating) : '<span class="lib-d-none">별점 없음</span>';
+    var shelves = b.shelves.length ? b.shelves.map(function (t) { return '<span class="lib-tag">' + esc(t) + '</span>'; }).join('') : '<span class="lib-tag">서가 없음</span>';
+    var added = b.added ? fmtDate(b.added) : '—';
+    var stateHtml = m ? '<div class="lib-d-state">' + libStatusBadge(m) + '<span>내 독서기록에 있는 책</span></div>' : '';
+    var wishBtn = m ? '' : '<button type="button" class="btn primary" id="libDetailWish">+ 위시 담기</button>';
+    openSheet('<div class="lib-detail">' +
+      '<div class="lib-d-kicker">내 서고 · ' + esc(genre) + '</div>' +
+      '<h2>' + esc(b.title) + '</h2>' +
+      (b.subtitle ? '<div class="lib-d-subtitle">' + esc(b.subtitle) + '</div>' : '') +
+      stateHtml +
+      '<dl class="lib-dl">' +
+        '<dt>저자</dt><dd>' + esc(b.author || '—') + '</dd>' +
+        '<dt>출판사</dt><dd>' + esc(b.publisher || '—') + '</dd>' +
+        '<dt>출간일</dt><dd>' + esc(b.pubDate || '—') + '</dd>' +
+        '<dt>쪽수</dt><dd>' + (b.pages > 0 ? libFmt(b.pages) + '쪽' : '—') + '</dd>' +
+        '<dt>정가</dt><dd>' + (b.price > 0 ? libFmt(b.price) + '원' : '—') + '</dd>' +
+        '<dt>ISBN</dt><dd>' + esc(b.isbn || '—') + '</dd>' +
+        '<dt>별점</dt><dd>' + ratingHtml + '</dd>' +
+        '<dt>등록일</dt><dd>' + esc(added) + '</dd>' +
+        '<dt>서가</dt><dd class="lib-d-tags">' + shelves + '</dd>' +
+        '<dt>메모</dt><dd>' + (b.memo ? esc(b.memo) : '<span class="lib-d-none">없음</span>') + '</dd>' +
+      '</dl>' +
+      '<div class="actions"><button type="button" class="btn" id="libDetailClose">닫기</button>' + wishBtn + '</div>' +
+    '</div>');
+    var closeBtn = document.getElementById('libDetailClose');
+    if (closeBtn) closeBtn.onclick = closeSheet;
+    var wishEl = document.getElementById('libDetailWish');
+    if (wishEl) wishEl.onclick = function () { libAddWish(b.id, true); };
+  }
+
+  /* [+ 위시]: 내 책에 없을 때만 기존 위시리스트(읽을 예정)에 담는다 — saveBook·동기화·blEnrichWish 재사용 */
+  function libAddWish(id, fromDetail) {
+    if (!libData) return;
+    var it = libGetBook(id);
+    if (!it) return;
+    if (libMatchBook(it)) {
+      toast('이미 내 독서기록에 있는 책이에요.');
+      libRefreshVisible();
+      if (fromDetail) libOpenDetail(id);
+      return;
+    }
+    var pa = libParseAuthor(it.author);
+    var author = pa.author || it.author || '';
+    var genre = guessGenre(it.title, author, it.publisher);
+    var conf = GENRE_CONFIG[genre] || GENRE_CONFIG['문학'];
+    var book = {
+      id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      title: it.title,
+      author: author,
+      translator: pa.translator || '',
+      publisher: it.publisher || '',
+      pubDate: libDateIso(it.pubDate),
+      link: '',
+      genre: genre,
+      status: 'wishlist',
+      readPages: 0,
+      pages: it.pages > 0 ? Math.min(3000, it.pages) : 0,
+      date: TODAY,
+      rating: 0,
+      color: conf.color,
+      cover: null,
+      spineCover: null,
+      readDates: [],
+      memo: ''
+    };
+    saveBook(book);
+    render();
+    libRefreshVisible();
+    if (fromDetail) libOpenDetail(id);
+    toast('《' + it.title + '》 읽을 예정으로 담았어요.');
+    blEnrichWish(book.id, { title: it.title, author: author });
+  }
+
+  function libOnClick(e) {
+    if (e.target.closest('#libClose')) { libClose(); return; }
+    var retry = e.target.closest('[data-lib-retry]');
+    if (retry) {
+      libData = null;
+      libShowHomeBodyLoading();
+      libLoad().then(function () {
+        libPaintHomeState();
+        libPaintHomeBody();
+      }).catch(function () { libShowHomeBodyError(); });
+      return;
+    }
+    var wish = e.target.closest('[data-lib-wish]');
+    if (wish) { e.preventDefault(); e.stopPropagation(); libAddWish(wish.getAttribute('data-lib-wish'), false); return; }
+    var book = e.target.closest('[data-lib-book]');
+    if (book) { e.preventDefault(); libOpenDetail(book.getAttribute('data-lib-book')); return; }
+    var tag = e.target.closest('[data-lib-tag]');
+    if (tag) { e.preventDefault(); libOpenTag(tag.getAttribute('data-lib-tag')); return; }
+    if (e.target.closest('#libBack')) { libGoHome(); return; }
+  }
+
+  var libSearchEl = document.getElementById('libSearch');
+  if (libSearchEl) {
+    libSearchEl.addEventListener('input', function () {
+      libState.q = this.value;
+      document.getElementById('libSearchWrap').classList.toggle('has-q', !!this.value);
+      libPaintHomeBody();
+      document.getElementById('libHomeScroll').scrollTop = 0;
+    });
+  }
+  var libSearchClearEl = document.getElementById('libSearchClear');
+  if (libSearchClearEl) {
+    libSearchClearEl.addEventListener('click', function () {
+      var el = document.getElementById('libSearch');
+      el.value = ''; libState.q = '';
+      document.getElementById('libSearchWrap').classList.remove('has-q');
+      libPaintHomeBody();
+      try { el.focus(); } catch (e) {}
+    });
+  }
+  var libFolderSearchEl = document.getElementById('libFolderSearch');
+  if (libFolderSearchEl) {
+    libFolderSearchEl.addEventListener('input', function () {
+      libState.fq = this.value;
+      document.getElementById('libFolderSearchWrap').classList.toggle('has-q', !!this.value);
+      libPaintList();
+      document.getElementById('libListScroll').scrollTop = 0;
+    });
+  }
+  var libFolderSearchClearEl = document.getElementById('libFolderSearchClear');
+  if (libFolderSearchClearEl) {
+    libFolderSearchClearEl.addEventListener('click', function () {
+      var el = document.getElementById('libFolderSearch');
+      el.value = ''; libState.fq = '';
+      document.getElementById('libFolderSearchWrap').classList.remove('has-q');
+      libPaintList();
+      try { el.focus(); } catch (e) {}
+    });
+  }
+  var libSortEl = document.getElementById('libSort');
+  if (libSortEl) {
+    libSortEl.addEventListener('change', function () {
+      libState.sort = this.value;
+      libPaintList();
+    });
+  }
+  var libViewEl = document.getElementById('libraryView');
+  if (libViewEl) libViewEl.addEventListener('click', libOnClick);
+  var libEntryBtn = document.getElementById('libraryBtn');
+  if (libEntryBtn) libEntryBtn.addEventListener('click', libOpen);
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { if (libState.open) libClose(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !libState.open) return;
+    if (!$('#overlay').hidden) return;  // 상세 모달이 열려 있으면 기존 핸들러가 모달만 닫는다
+    e.preventDefault();
+    e.stopPropagation();
+    if (libState.view === 'list') libGoHome(); else libClose();
+  }, true);
+  // 첫 화면 렌더를 막지 않도록 잠시 뒤 건수만 조용히 불러 둔다 (서고를 열 때 바로 쓰도록 캐시)
+  setTimeout(function () { if (!libData && !libLoading) libLoad().catch(function () {}); }, 1200);
 
   if (getGhToken()) {
     updateSyncBadge('synced');
